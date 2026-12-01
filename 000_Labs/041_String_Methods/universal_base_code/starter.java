@@ -18,7 +18,6 @@ class starter {
 		String last = sus.substring(sus.indexOf(" "));
 		System.out.println("Your last (and possibly middle) name is " + last.substring(1));
 
-
 		
 	}
 }

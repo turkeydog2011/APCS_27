@@ -10,6 +10,21 @@ import pkg.*;
 class starter {
 	public static void main(String args[]) {
         Scanner sc = new Scanner(System.in);
+        
+        int colam = 1;
+        String[] ans =  new String[colam];
+        String[]  response = new String[colam];
+                String[] col =  new String[colam];
+               String[] bg =  new String[colam];
+            boolean correct = true;
+        String[] choice = new String[3];
+                choice[0] = "what color is written";
+        choice[1] = "text color";
+                        choice[2] = "background color";
+            int choose = 4;
+
+
+
         System.out.println("Please enter a difficulty level: 1, 2, or 3");
         int diff = sc.nextInt();
         sc.nextLine();
@@ -35,6 +50,52 @@ class starter {
         // Feel free to comment out the test code above when you start your assignment
 
         if(diff == 1){
+            
+            while (correct){
+                System.out.println("Difficulty " + diff + " Round " + colam);
+                    System.out.println("You have to write the " + choice[0]);
+                System.out.println("Get ready, your color(s) are...");
+                  ans = new String[colam];
+                                col = new String[colam];
+
+                                                bg = new String[colam];
+            for(int i = 0; i<colam; i++){
+        
+
+                ans[i] = getColorWord();
+                col[i] = ans[i];
+                bg[i] = col[i];
+                Colors.print(ans[i],col[i]);
+                System.out.print(" ");
+            }
+            System.out.println();
+            System.out.println("Make sure they are in the right order, You have 5 second to memorize them!");
+            delay(5);
+            for(int i = 0; i <30; i++) {
+                System.out.println();
+            }
+           response = new String[colam];
+            for(int i = 0; i<colam; i++){
+response[i] = sc.nextLine();
+
+            }
+                        for(int i = 0; i<colam; i++){
+                            if(!response[i].equalsIgnoreCase(ans[i])){
+    correct = false;
+} 
+                        }
+            if(correct){
+                System.out.println("Great job! You won this round");
+                colam++;
+            }else {
+                System.out.println("Sorry thats wrong! The correct sequence was");
+    for(int j = 0; j < colam; j++){
+                Colors.println(ans[j],col[j]);
+
+    } 
+    
+            }
+        }
             /*
                 Difficulty level 1:
                     The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
@@ -60,6 +121,62 @@ class starter {
 
         }
         else if(diff == 2){
+             while (correct){
+                choose = (int)(Math.random()*2);
+                System.out.println("Difficulty " + diff + " Round " + colam);
+                System.out.println("You have to write the " + choice[choose]);
+                System.out.println("Get ready, your color(s) are...");
+                  ans = new String[colam];
+                                col = new String[colam];
+
+                                                bg = new String[colam];
+            for(int i = 0; i<colam; i++){
+        
+
+                ans[i] = getColorWord();
+                col[i] = getColorWord();
+                bg[i] = col[i];
+                Colors.print(ans[i],col[i]);
+                System.out.print(" ");
+            }
+            System.out.println();
+            System.out.println("Make sure they are in the right order, You have 5 second to memorize them!");
+            delay(5);
+            for(int i = 0; i <30; i++) {
+                System.out.println();
+            }
+           response = new String[colam];
+            for(int i = 0; i<colam; i++){
+response[i] = sc.nextLine();
+
+            }
+                        for(int i = 0; i<colam; i++){
+                           if(choose==0){
+    if(!response[i].equalsIgnoreCase(ans[i])){
+    correct = false;
+} 
+} else {
+if(!response[i].equalsIgnoreCase(col[i])){
+    correct = false;
+}  
+}
+                        }
+            if(correct){
+                System.out.println("Great job! You won this round");
+                colam++;
+            }else {
+                System.out.println("Sorry thats wrong! The correct sequence was");
+    for(int j = 0; j < colam; j++){
+if(choose == 0) {
+                    Colors.println(ans[j]);
+} else {
+                    Colors.println(col[j]);
+
+}
+    } 
+    
+            }
+        }
             /*
                 Difficulty level 2:
                     This should act the same as difficulty level 1 with the following changes:
@@ -72,6 +189,68 @@ class starter {
 
         }
         else if(diff == 3){
+            while (correct){
+                choose = (int)(Math.random()*3);
+                System.out.println("Difficulty " + diff + " Round " + colam);
+                System.out.println("You have to write the " + choice[choose]);
+                System.out.println("Get ready, your color(s) are...");
+                  ans = new String[colam];
+                                col = new String[colam];
+
+                                                bg = new String[colam];
+            for(int i = 0; i<colam; i++){
+        
+
+                ans[i] = getColorWord();
+                col[i] = getColorWord();
+                bg[i] = getColorWord();
+                Colors.print(ans[i],col[i],bg[i]);
+                System.out.print(" ");
+            }
+            System.out.println();
+            System.out.println("Make sure they are in the right order, You have 5 second to memorize them!");
+            delay(5);
+            for(int i = 0; i <30; i++) {
+                System.out.println();
+            }
+           response = new String[colam];
+            for(int i = 0; i<colam; i++){
+response[i] = sc.nextLine();
+
+            }
+                        for(int i = 0; i<colam; i++){
+                           if(choose==0){
+    if(!response[i].equalsIgnoreCase(ans[i])){
+    correct = false;
+} 
+} else if (choose ==1) {
+if(!response[i].equalsIgnoreCase(col[i])){
+    correct = false;
+}  
+} else {
+    if(!response[i].equalsIgnoreCase(bg[i])){
+    correct = false;
+}  
+}
+                        }
+            if(correct){
+                System.out.println("Great job! You won this round");
+                colam++;
+            }else {
+                System.out.println("Sorry thats wrong! The correct sequence was");
+    for(int j = 0; j < colam; j++){
+if(choose == 0) {
+                    Colors.println(ans[j]);
+} else if (choose == 1){
+                    Colors.println(col[j]);
+
+} else {
+    Colors.println(bg[j]);
+}
+    } 
+    
+            }
+        }
             /*
                 Difficulty level 3:
                     This should act the same as difficulty level 2 with the following changes:
