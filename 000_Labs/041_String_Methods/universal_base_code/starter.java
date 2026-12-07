@@ -15,8 +15,8 @@ class starter {
 		Scanner evil = new Scanner(System.in);
 		System.out.println("Gimme ur full name");
 		String sus = evil.nextLine();
-		String last = sus.substring(sus.indexOf(" "));
-		System.out.println("Your last (and possibly middle) name is " + last.substring(1));
+		String last = sus.substring(sus.indexOf(" ")+1);
+		System.out.println("Your last (and possibly middle) name is " + last);
 
 		
 	}
