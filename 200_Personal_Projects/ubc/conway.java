@@ -121,28 +121,43 @@ boolean pest = false;
 if(pes.equalsIgnoreCase("y")||pes.equalsIgnoreCase("yes")){
 pest = true;
 }
+
+System.out.println("Would you like to set it or randomize");
+String ran = evil.nextLine();
 int run = 0;
 int world = (int)Math.pow(size,2);
 //true = {}, false = []
-boolean[] cells = new boolean[world];
 boolean[] temp = new boolean[world];
-for (int i = 0; i<cells.length;i++){
+boolean[] cells = new boolean[world];
+
+if(ran.equalsIgnoreCase("set")){
+    System.out.println("Which cells");
+    String set = evil.nextLine();
+    String[] sit = stringtocord(set);
+    for(int i = 0; i<sit.length;i++){
+        cells[cordtoint(sit[i])]=true;
+    }
+} else{
+    for (int i = 0; i<cells.length;i++){
     cells[i] = testli();
  //   System.out.println(cells[i]);
 }
+}
+
+
 while((run<gen||endless)&&!test){
 System.out.println("Generation: " + (run +1));
 //make top frame
-Colors.print("( )","GREEN","RED");
+Colors.print("  ","GREEN","RED");
 for(int j = 0;j<size;j++){
-Colors.print("( )","GREEN","RED");
+Colors.print("  ","GREEN","RED");
     }
 for(int i = 0; i<world; i++){
     //if at edge, start new line with frame
     if(i%size==0){
-                Colors.print("( )","GREEN","RED");
+                Colors.print("  ","GREEN","RED");
         System.out.println();
-                Colors.print("( )","GREEN","RED");
+                Colors.print("  ","GREEN","RED");
 
     }
     //print each cell
@@ -150,11 +165,11 @@ for(int i = 0; i<world; i++){
 
 }
 //print bottom frame
-Colors.print("( )","GREEN","RED");
+Colors.print("  ","GREEN","RED");
 System.out.println();
 
 for(int j = 0;j<size+2;j++){
-        Colors.print("( )","GREEN","RED");
+        Colors.print("  ","GREEN","RED");
 
     }
     System.out.println();
@@ -185,9 +200,9 @@ while(test){
     }
      public static void pcolor(boolean a){
         if(a){
-            Colors.print("{ }", "BRIGHT_BLACK", "BRIGHT_WHITE");
+            Colors.print("[]", "WHITE", "WHITE");
         } else {
-            Colors.print("[ ]",  "BRIGHT_BLACK","BRIGHT_BLACK");
+            Colors.print("  ",  "BLACK","BLACK");
         }
         
         
@@ -313,7 +328,7 @@ if(a.substring(i,i+1).equals(" ")){
     space++;
 }
         }
-        //not working, fix
+        // working, fixed
         String[] sp = new String[space+1];
         int ind = 0;
         //int please = a.length();
