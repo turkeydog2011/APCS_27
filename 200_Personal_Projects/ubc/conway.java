@@ -11,6 +11,9 @@ class starter {
     public static boolean livwal = false;
 
 	public static void main(String args[]) {
+         int gen = 0;
+boolean pest = false;
+boolean skip = false;
 Scanner evil = new Scanner(System.in);
 for(int i = 0; i<live.length; i++){
 live[i]=false;
@@ -40,6 +43,7 @@ if(hack.equalsIgnoreCase("test")){
 }
 boolean hick = true;
 double time = 0.5;
+String ran = "";
 if(hack.equalsIgnoreCase("carykh")){
     System.out.println("Yoo ball knowledge");
         System.out.println("Ignt twin, what do you wanna change");
@@ -52,6 +56,7 @@ if(hack.equalsIgnoreCase("carykh")){
                 System.out.println("5. generation time");
 
                                                 System.out.println("6. quit");
+                                                System.out.println("7. Preset 1");
 
                 int hock = evil.nextInt();
                 evil.nextLine();
@@ -104,11 +109,18 @@ if(hack.equalsIgnoreCase("carykh")){
                 if(hock==6){
                     hick = false;
                 }
+                if(hock==7){
+endless = true;
+size = 6;
+ran = "ran";
+skip = true;
+System.out.println("Preset 1 active");
+                }
     }
 }
+if(!skip){
 System.out.println("what shall the world size be");
  size = evil.nextInt();
- int gen = 0;
  if(!endless){
 System.out.println("How many generations");
  gen = evil.nextInt();
@@ -116,14 +128,14 @@ evil.nextLine();
  }
 System.out.println("Pestering?");
 String pes = evil.nextLine();
-boolean pest = false;
 
 if(pes.equalsIgnoreCase("y")||pes.equalsIgnoreCase("yes")){
 pest = true;
 }
 
 System.out.println("Would you like to set it or randomize");
-String ran = evil.nextLine();
+ ran = evil.nextLine();
+}
 int run = 0;
 int world = (int)Math.pow(size,2);
 //true = {}, false = []
@@ -142,6 +154,7 @@ if(ran.equalsIgnoreCase("set")){
     cells[i] = testli();
  //   System.out.println(cells[i]);
 }
+
 }
 
 
